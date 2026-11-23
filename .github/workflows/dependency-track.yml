@@ -100,14 +100,14 @@ jobs:
         if : ( steps.lock-file-check.outputs.skip != 'true' ) 
         uses: DependencyTrack/gh-upload-sbom@331f980a6eba119842052f447c54b09e4888b4c6 # v4.3.0
         with:
-          serverhostname: ${{ vars.DEPENDENCYTRACK_API }}
-          apikey: ${{ secrets.DEPENDENCYTRACK_API_KEY }}
-          projectname: ${{ github.event.repository.name }} PHP/Composer
-          projectversion: ${{ inputs.version || github.ref_name }}
+          server-hostname: ${{ vars.DEPENDENCYTRACK_API }}
+          api-key: ${{ secrets.DEPENDENCYTRACK_API_KEY }}
+          project-name: ${{ github.event.repository.name }} PHP/Composer
+          project-version: ${{ inputs.version || github.ref_name }}
           parent: ${{ inputs.parentProjectUuid || vars.DEPENDENCYTRACK_PARENT_PROJECT_UUID }}
-          projecttags: ${{ env.TAGS }}
-          bomfilename: "${{ inputs.composerDirectoryPath || inputs.directoryPath }}/sbom.json"
-          autocreate: true
+          project-tags: ${{ env.TAGS }}
+          bom-filename: "${{ inputs.composerDirectoryPath || inputs.directoryPath }}/sbom.json"
+          auto-create: true
 
       - name: Save the SBOM as an artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -186,14 +186,14 @@ jobs:
         if : ( steps.lock-file-check.outputs.skip != 'true' ) 
         uses: DependencyTrack/gh-upload-sbom@331f980a6eba119842052f447c54b09e4888b4c6 # v4.3.0
         with:
-          serverhostname: ${{ vars.DEPENDENCYTRACK_API }}
-          apikey: ${{ secrets.DEPENDENCYTRACK_API_KEY }}
-          projectname: ${{ github.event.repository.name }} NPM
-          projectversion: ${{ inputs.version || github.ref_name }}
+          server-hostname: ${{ vars.DEPENDENCYTRACK_API }}
+          api-key: ${{ secrets.DEPENDENCYTRACK_API_KEY }}
+          project-name: ${{ github.event.repository.name }} NPM
+          project-version: ${{ inputs.version || github.ref_name }}
           parent: ${{ inputs.parentProjectUuid || vars.DEPENDENCYTRACK_PARENT_PROJECT_UUID }}
-          projecttags: ${{ env.TAGS }}
-          bomfilename: "${{ inputs.npmDirectoryPath || inputs.directoryPath }}/sbom.json"
-          autocreate: true
+          project-tags: ${{ env.TAGS }}
+          bom-filename: "${{ inputs.npmDirectoryPath || inputs.directoryPath }}/sbom.json"
+          auto-create: true
 
       - name: Save the SBOM as an artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
